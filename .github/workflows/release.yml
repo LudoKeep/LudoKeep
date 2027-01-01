@@ -100,9 +100,11 @@ jobs:
       - if: runner.os == 'Windows'
         run: |
           Copy-Item target/release/ludokeep.exe LudoKeep/
-          & ./LudoKeep/ludokeep.exe --verify-bundled-rclone
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          Compress-Archive -Path LudoKeep -DestinationPath assets/LudoKeep-windows-x64.zip
+          $probe = Start-Process -FilePath ./LudoKeep/ludokeep.exe -ArgumentList '--verify-bundled-rclone' -Wait -PassThru
+          if ($probe.ExitCode -ne 0) { throw "Bundled rclone check failed" }
+          $archive = 'assets/LudoKeep-windows-x64.zip'
+          Compress-Archive -Path LudoKeep -DestinationPath $archive -ErrorAction Stop
+          if ((Get-Item -LiteralPath $archive -ErrorAction Stop).Length -eq 0) { throw "Empty Windows archive" }
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: portable-${{ runner.os }}
