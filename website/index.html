@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body id="home">
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
   <symbol id="stack" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
   <symbol id="game" viewBox="0 0 24 24"><path d="M8 5h8q4 0 5 5l1.4 7a2.4 2.4 0 0 1-4.1 2L15 16H9l-3.3 3a2.4 2.4 0 0 1-4.1-2L3 10q1-5 5-5ZM6 10.5h4M8 8.5v4m7-1h.1M18 9h.1"/></symbol>
@@ -23,7 +23,7 @@
     <a href="#features">Features</a>
     <a href="#guide">How it works</a>
     <a href="#faq">FAQ</a>
-    <button class="outline" data-start>Get started <svg><use href="#arrow"/></svg></button>
+    <a class="outline" href="https://github.com/LudoKeep/LudoKeep/releases">All releases <svg><use href="#arrow"/></svg></a>
   </nav>
 </header>
 <main>
@@ -31,6 +31,11 @@
     <div class="wrap">
       <h1 id="headline">Your games. <span>Your cloud.</span></h1>
       <p>Launch your recompilations, source ports and DRM-free games. Back them up to your own cloud.</p>
+      <div class="downloads" role="group" aria-label="Download the latest release">
+        <a href="https://github.com/LudoKeep/LudoKeep/releases/latest/download/LudoKeep-macos-arm64.dmg" aria-label="Download for macOS, Apple silicon, DMG"><img src="assets/platforms/apple.svg" alt=""><span>macOS<small>Apple silicon · DMG</small></span></a>
+        <a href="https://github.com/LudoKeep/LudoKeep/releases/latest/download/LudoKeep-windows-x64.zip" aria-label="Download for Windows x64, ZIP"><img src="assets/platforms/windows.svg" alt=""><span>Windows<small>x64 · ZIP</small></span></a>
+        <a href="https://github.com/LudoKeep/LudoKeep/releases/latest/download/LudoKeep-linux-x64.tar.gz" aria-label="Download for Linux x64, tar.gz"><img src="assets/platforms/linux.svg" alt=""><span>Linux<small>x64 · tar.gz</small></span></a>
+      </div>
       <a class="preview" href="assets/library.jpg" aria-label="View the full-size LudoKeep library screenshot">
         <img src="assets/library.jpg" alt="LudoKeep Home showing Morrowind, GTA Vice City, RollerCoaster Tycoon 2, Sonic ’06 and Quake in a sample library" width="2440" height="1600" fetchpriority="high">
       </a>
@@ -86,7 +91,7 @@
     <h2>FAQ</h2>
     <div>
       <details><summary>What can my cloud provider see?</summary><p>By default, <a href="https://rclone.org/crypt/">rclone crypt</a> encrypts files and their names on your device before upload. Your provider can still see approximate file sizes and modification times. Keep your encryption password separate from your backups.</p></details>
-      <details><summary>Which platforms does LudoKeep run on?</summary><p>You can build LudoKeep for macOS, Windows and Linux. Each game still needs a compatible launcher or engine.</p></details>
+      <details><summary>Which platforms does LudoKeep run on?</summary><p>Download the DMG for Apple silicon Macs running macOS 12 or later, the ZIP for Windows x64 or the tar.gz for Linux x64. You can also <a href="https://github.com/LudoKeep/LudoKeep/blob/main/GUIDE.md#build">build from source</a>. Each game still needs a compatible launcher or engine.</p></details>
       <details><summary>Does LudoKeep recompile games?</summary><p>No. For Sonic ’06, for example, set up <a href="https://github.com/sonicnext-dev/MarathonRecomp">Marathon Recompiled</a> with your own game files first. Then add the finished app to LudoKeep.</p></details>
       <details><summary>Can I use Google Drive?</summary><p>Yes. Set up Drive in rclone, then wrap your library folder in a <a href="https://rclone.org/crypt/">crypt remote</a>. You can also use <a href="https://rclone.org/#providers">other rclone providers</a>.</p></details>
       <details><summary>Do I still need Steam or GOG?</summary><p>Store requirements still apply. LudoKeep keeps track of your installs, but the store handles removal and any required sign-in.</p></details>
@@ -94,18 +99,5 @@
   </section>
 </main>
 <footer class="wrap"><a class="brand" href="#home"><img src="assets/mark.png" width="34" height="34" alt="">LudoKeep</a><a href="https://github.com/LudoKeep/LudoKeep">GitHub</a><a href="assets/LICENSE">MIT License</a></footer>
-<dialog aria-labelledby="setup">
-  <form method="dialog"><button aria-label="Close">×</button></form>
-  <h2 id="setup">Get started</h2>
-  <p><a href="https://github.com/LudoKeep/LudoKeep/releases/latest">Download LudoKeep for Mac ↗</a><br>Apple silicon · macOS 12 or later</p>
-  <p>Open the DMG and drag LudoKeep to Applications. For Windows or Linux, <a href="https://github.com/LudoKeep/LudoKeep/blob/main/GUIDE.md#build">build from source</a>.</p>
-  <p>Set up an <a href="https://rclone.org/crypt/">encrypted rclone remote</a> and select it in LudoKeep. Choose <strong>Add game</strong> to import your first title.</p>
-</dialog>
-<script>
-  const setup = document.querySelector('dialog')
-  document.querySelectorAll('[data-start]').forEach(button => {
-    button.addEventListener('click', () => setup.showModal())
-  })
-</script>
 </body>
 </html>

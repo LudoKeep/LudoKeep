@@ -3,7 +3,7 @@
   <h1>LudoKeep</h1>
   <p><strong>Your games. Your cloud.</strong></p>
   <p>A desktop library for source ports, static recompilations and DRM-free games.</p>
-  <p><a href="https://github.com/LudoKeep/LudoKeep/releases">All releases</a> · <a href="GUIDE.md">User guide</a> · <a href="GOOGLE-DRIVE.md">Set up Google Drive</a> · <a href="RECOVERY.md">Recovery</a></p>
+  <p><a href="https://ludokeep.com/">Website</a> · <a href="https://github.com/LudoKeep/LudoKeep/releases">All releases</a> · <a href="GUIDE.md">User guide</a> · <a href="GOOGLE-DRIVE.md">Set up Google Drive</a> · <a href="RECOVERY.md">Recovery</a></p>
 </div>
 
 ![LudoKeep showing Morrowind, Vice City, Quake, RollerCoaster Tycoon 2 and Sonic ’06 in a sample library](website/assets/library.jpg)
@@ -30,9 +30,17 @@ Use Google Drive, Dropbox, OneDrive, Nextcloud, S3, a NAS or another [writable r
 
 ## Get started
 
-1. **Apple silicon Macs running macOS 12 or later** can use the [signed release](https://github.com/LudoKeep/LudoKeep/releases/latest). Open the DMG and drag LudoKeep to Applications. On [Windows x64](https://github.com/LudoKeep/LudoKeep/releases/latest/download/LudoKeep-windows-x64.zip) or [Linux x64](https://github.com/LudoKeep/LudoKeep/releases/latest/download/LudoKeep-linux-x64.tar.gz), extract the archive and run the executable. [Build from source](GUIDE.md#build).
-2. Configure [rclone](https://rclone.org/) with your storage provider, then create a **crypt** remote that wraps a folder on it. Select that encrypted remote in LudoKeep. If rclone isn’t detected, select its executable under **rclone settings**.
-3. Choose **Add game**, review the files and import. New imports queue a backup, including hidden files. Add a compatible build under **Engines** if needed.
+| Platform | Latest download | Install |
+| --- | --- | --- |
+| <img src="website/assets/platforms/apple.svg" width="18" alt=""> macOS 12+ · Apple silicon | [DMG](https://github.com/LudoKeep/LudoKeep/releases/latest/download/LudoKeep-macos-arm64.dmg) | Drag LudoKeep to Applications. |
+| <img src="website/assets/platforms/windows.svg" width="18" alt=""> Windows · x64 | [ZIP](https://github.com/LudoKeep/LudoKeep/releases/latest/download/LudoKeep-windows-x64.zip) | Extract and run `ludokeep.exe`. |
+| <img src="website/assets/platforms/linux.svg" width="18" alt=""> Linux · x64 | [tar.gz](https://github.com/LudoKeep/LudoKeep/releases/latest/download/LudoKeep-linux-x64.tar.gz) | Extract and run `./ludokeep`. |
+
+[Build from source](GUIDE.md#build) · [Verify a download](RELEASING.md)
+
+
+1. Configure [rclone](https://rclone.org/) with your storage provider, then create a **crypt** remote that wraps a folder on it. Select that encrypted remote in LudoKeep. If rclone isn’t detected, select its executable under **rclone settings**.
+2. Choose **Add game**, review the files and import. New imports queue a backup, including hidden files. Add a compatible build under **Engines** if needed.
 
 You supply the games and launchers. LudoKeep doesn’t recompile games or remove store requirements. The screenshot uses sample play history and install states.
 
