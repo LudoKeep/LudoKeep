@@ -47,12 +47,12 @@ footer .brand{font-size:20px}
 dialog{background:#18191b;color:inherit;border:1px solid #454649;border-radius:16px;padding:36px;width:min(92%,520px)}
 dialog::backdrop{background:#000c}
 dialog button{float:right;background:transparent;color:inherit;height:36px;font-size:26px;padding:0 10px}
-pre{background:#090a0b;padding:16px;border-radius:8px;white-space:pre-wrap;font-size:14px}
 @media(max-width:1000px){
  .preview{width:96%}
  .wrap{width:90%}
 }
 @media(max-width:760px){
+ footer{gap:10px;font-size:13px}
  nav{height:68px;gap:18px;font-size:14px}
  .brand{font-size:21px;gap:4px}
  .brand img{width:36px;height:36px}
