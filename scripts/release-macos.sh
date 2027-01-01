@@ -7,7 +7,7 @@ framework="$app/Contents/Frameworks/Sparkle.framework"
 bin="$(mise where github:sparkle-project/Sparkle@$SPARKLE_VERSION)/bin"
 out="$CARGO_TARGET_DIR/release-assets"
 mkdir "$out"
-archive="LudoKeep-$version-macos-arm64.dmg"
+archive="LudoKeep-macos-arm64.dmg"
 [[ $(lipo -archs "$app/Contents/MacOS/LudoKeep") == arm64 ]]
 identity=$(security find-identity -v -p codesigning "$1" | awk '/Developer ID Application: .*\(624KJV575U\)/ {print $2}')
 [[ $identity =~ ^[0-9A-Fa-f]{40}$ ]]

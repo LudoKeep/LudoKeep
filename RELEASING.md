@@ -1,6 +1,6 @@
-# Signed macOS releases
+# Signed desktop releases
 
-Use **Actions → Signed macOS release → Run workflow** on main. Enter the Cargo version without the v. The workflow publishes a new GitHub release, which also becomes the Sparkle update source. Do not mark an unrelated release as latest.
+Use **Actions → Signed desktop release → Run workflow** on main. Enter the Cargo version without the v. The workflow publishes a new GitHub release, which also becomes the Sparkle update source. Do not mark an unrelated release as latest.
 
 1. Bump the package version in Cargo.toml and refresh Cargo.lock. Use a higher numeric three-part version. Add release notes in `release/notes/vX.Y.Z.md`.
 2. Review and merge the changes. Check Desktop CI. Run the release workflow on that commit. Keep main stable until it finishes.
@@ -24,4 +24,4 @@ mise exec -- ./scripts/test-vaults.sh
 mise exec -- ./package-mac.sh --sparkle
 ```
 
-The second bundle is in `$CARGO_TARGET_DIR/distribution`. Never distribute ad hoc builds. Sparkle is macOS-only. Linux and Windows CI artifacts are development binaries.
+The second bundle is in `$CARGO_TARGET_DIR/distribution`. Never distribute ad hoc builds. Sparkle is macOS-only. The release workflow packages Windows and Linux x64 archives and signs GitHub build provenance for all downloads. Verify a file with `gh attestation verify FILE --repo LudoKeep/LudoKeep`. Windows builds do not carry an Authenticode signature.

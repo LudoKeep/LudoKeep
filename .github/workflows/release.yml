@@ -1,4 +1,4 @@
-name: Signed macOS release
+name: Signed desktop release
 on:
   workflow_dispatch:
     inputs:
@@ -14,11 +14,11 @@ concurrency:
 jobs:
   release:
     if: github.repository == 'LudoKeep/LudoKeep' && github.ref == 'refs/heads/main'
-    runs-on: macos-15
+    runs-on: macos-latest
     timeout-minutes: 60
     environment: release
     permissions:
-      contents: write
+      contents: read
     env:
       MACOSX_DEPLOYMENT_TARGET: '12.0'
       VERSION: ${{ inputs.version }}
@@ -53,13 +53,78 @@ jobs:
           APPLE_NOTARY_ISSUER_ID: ${{ secrets.APPLE_NOTARY_ISSUER_ID }}
           SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
         run: mise exec -- python3 scripts/sign-release.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: signed-macos
+          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/ludokeep/release-assets/*.dmg
+            ${{ runner.temp }}/ludokeep/release-assets/appcast.xml
+  portable:
+    if: github.repository == 'LudoKeep/LudoKeep' && github.ref == 'refs/heads/main'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01
+        with:
+          version: 2026.11.8
+      - run: mise exec -- cargo test --locked --release
+      - run: mise exec -- cargo build --locked --release
+      - name: Include licenses and setup instructions
+        shell: bash
+        run: |
+          mkdir -p LudoKeep/licenses assets
+          cp LICENSE README.md GUIDE.md LudoKeep/
+          cp fonts/*LICENSE catalog/Ludusavi-LICENSE LudoKeep/licenses/
+      - if: runner.os == 'Linux'
+        run: |
+          cp target/release/ludokeep LudoKeep/
+          tar czf assets/LudoKeep-linux-x64.tar.gz LudoKeep
+      - if: runner.os == 'Windows'
+        run: |
+          Copy-Item target/release/ludokeep.exe LudoKeep/
+          Compress-Archive -Path LudoKeep -DestinationPath assets/LudoKeep-windows-x64.zip
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: portable-${{ runner.os }}
+          path: assets/*
+          if-no-files-found: error
+  publish:
+    needs: [release, portable]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Verify release set
+        working-directory: dist
+        run: sha256sum LudoKeep-macos-arm64.dmg LudoKeep-windows-x64.zip LudoKeep-linux-x64.tar.gz appcast.xml > SHA256SUMS
+      - uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a
+        with:
+          subject-path: 'dist/*'
       - name: Publish the complete release
         env:
           GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
         run: |
-          dir="$CARGO_TARGET_DIR/release-assets"
+          test "$(./scripts/version.sh)" = "$VERSION"
           test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" -q .sha)" = "$GITHUB_SHA"
           gh release create "v$VERSION" --draft --target "$GITHUB_SHA" --title "LudoKeep $VERSION" \
-            --notes-file "release/notes/v$VERSION.md" \
-            "$dir/LudoKeep-$VERSION-macos-arm64.dmg" "$dir/appcast.xml" "$dir/SHA256SUMS"
+            --notes-file "release/notes/v$VERSION.md" dist/*
           gh release edit "v$VERSION" --draft=false --latest
