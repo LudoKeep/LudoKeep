@@ -47,6 +47,7 @@ if [ "${1:-}" = --sparkle ]; then
     plutil -insert LSMinimumSystemVersion -string 12.0 "$c/Info.plist"
     plutil -insert SUFeedURL -string https://github.com/LudoKeep/LudoKeep/releases/latest/download/appcast.xml "$c/Info.plist"
     plutil -insert SUPublicEDKey -string "$SPARKLE_PUBLIC_KEY" "$c/Info.plist"
+    plutil -insert SUVerifyUpdateBeforeExtraction -bool YES "$c/Info.plist"
     plutil -insert SURequireSignedFeed -bool YES "$c/Info.plist"
     plutil -insert SURequireFeedBundleIdentifier -bool YES "$c/Info.plist"
     plutil -insert SUEnableAutomaticChecks -bool YES "$c/Info.plist"

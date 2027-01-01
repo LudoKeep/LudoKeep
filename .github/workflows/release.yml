@@ -44,6 +44,9 @@ jobs:
           . release/sparkle.env
           mise install "github:sparkle-project/Sparkle@$SPARKLE_VERSION"
           mise exec -- ./package-mac.sh --sparkle
+      - name: Verify native Sparkle startup and menu action
+        timeout-minutes: 2
+        run: mise exec -- "$CARGO_TARGET_DIR/distribution/LudoKeep.app/Contents/MacOS/LudoKeep" --verify-update-menu
       - name: Sign, notarize, staple and verify app and update feed
         env:
           MACOS_CERTIFICATE_P12_BASE64: ${{ secrets.MACOS_CERTIFICATE_P12_BASE64 }}

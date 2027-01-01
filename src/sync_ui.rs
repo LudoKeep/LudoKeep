@@ -203,7 +203,7 @@ impl App {
                 return ("Synced", LIME);
             }
         }
-        ("Auto saves", LIME)
+        ("Sync enabled", MUTED)
     }
     pub fn open_saves(&mut self, i: usize) {
         let g = &self.db.games[i];

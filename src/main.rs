@@ -901,6 +901,10 @@ impl eframe::App for App {
     }
 }
 fn main() -> anyhow::Result<()> {
+    #[cfg(all(target_os = "macos", feature = "sparkle"))]
+    if std::env::args_os().any(|a| a == "--verify-update-menu") {
+        return sparkle::verify_menu();
+    }
     let path = dirs::data_local_dir()
         .context("Local data directory unavailable")?
         .join("LudoKeep/library.json");

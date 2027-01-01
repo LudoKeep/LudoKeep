@@ -86,8 +86,6 @@ impl App {
             } else {
                 "All saves synced"
             };
-        } else if status.0 == "Auto saves" {
-            status.0 = "Sync enabled";
         }
         let detail = if server {
             "Progress is managed by the server.".into()

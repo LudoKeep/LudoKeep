@@ -3,6 +3,7 @@ use super::*;
 
 unsafe extern "C" {
     fn lk_start();
+    fn lk_menu_ready() -> bool;
     fn lk_pending() -> bool;
     fn lk_resume();
     fn lk_available() -> bool;
@@ -53,4 +54,31 @@ pub(super) fn settings(ui: &mut Ui) {
             }
         }
     });
+}
+
+// Exercise the packaged updater inside the real winit application menu.
+// Run before library setup so this check never touches user games or storage.
+pub(super) fn verify_menu() -> anyhow::Result<()> {
+    struct Probe;
+    impl eframe::App for Probe {
+        fn update(&mut self, _: &Context, _: &mut eframe::Frame) {
+            // SAFETY: the first UI frame has the same main-thread context as sparkle_frame.
+            unsafe {
+                lk_start();
+                if !lk_menu_ready() {
+                    eprintln!("Sparkle failed to start or attach Check for Updates");
+                    std::process::exit(1);
+                }
+            }
+            println!("Sparkle started and Check for Updates is connected");
+            std::process::exit(0);
+        }
+    }
+    eframe::run_native(
+        "LudoKeep",
+        eframe::NativeOptions::default(),
+        Box::new(|_| Ok(Box::new(Probe))),
+    )
+    .map_err(|e| anyhow::anyhow!("{e}"))?;
+    anyhow::bail!("Updater check exited before the first frame")
 }

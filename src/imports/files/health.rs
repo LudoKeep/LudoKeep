@@ -265,7 +265,7 @@ impl App {
         };
         let save_issue = !matches!(
             status,
-            "Synced" | "Server saves" | "Waiting for first save" | "Syncing…"
+            "Synced" | "Sync enabled" | "Server saves" | "Waiting for first save" | "Syncing…"
         );
         Entry {
             index: i,
@@ -721,6 +721,22 @@ mod tests {
             std::thread::sleep(Duration::from_millis(5));
         }
     }
+    #[test]
+    fn unchecked_auto_saves_are_not_sync_problems() -> Result<()> {
+        let (_tmp, mut app, _ctx) = super::super::tests::fixture()?;
+        let remote = app.db.remote.clone();
+        let profile = app.db.games[0].profile_mut();
+        profile.enabled = true;
+        profile.approved_remote = remote;
+        profile.folders[saves::PLATFORM] = "saves".into();
+        let row = app.health_entry(0);
+        assert_eq!(row.saves, "Sync enabled");
+        assert!(!row.matches(Filter::Saves));
+        app.db.games[0].profile_mut().approved_remote = "other".into();
+        assert!(app.health_entry(0).matches(Filter::Saves));
+        Ok(())
+    }
+
     #[test]
     fn coverage_requires_bound_packages_and_separates_saves() -> Result<()> {
         let (_tmp, mut app, ctx) = super::super::tests::fixture()?;

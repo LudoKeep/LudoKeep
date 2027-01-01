@@ -627,7 +627,7 @@ impl App {
             "Local saves only"
             | "Cloud saves"
             | "Server saves"
-            | "Auto saves"
+            | "Sync enabled"
             | "Review save folder"
             | "Connect storage"
             | "Sync paused"
