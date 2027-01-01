@@ -447,6 +447,12 @@ const INK: Color32 = Color32::from_rgb(246, 244, 232);
 const MUTED: Color32 = Color32::from_rgb(167, 172, 176);
 const LIME: Color32 = Color32::from_rgb(194, 250, 62);
 fn tex(ctx: &Context, img: image::DynamicImage) -> TextureHandle {
+    let limit = ctx.input(|i| i.max_texture_side) as u32;
+    let img = if img.width().max(img.height()) > limit {
+        img.thumbnail(limit, limit)
+    } else {
+        img
+    };
     let img = img.to_rgba8();
     ctx.load_texture(
         "art",

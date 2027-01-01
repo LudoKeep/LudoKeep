@@ -7,7 +7,7 @@ framework="$app/Contents/Frameworks/Sparkle.framework"
 bin="$(mise where github:sparkle-project/Sparkle@$SPARKLE_VERSION)/bin"
 out="$CARGO_TARGET_DIR/release-assets"
 mkdir "$out"
-archive="LudoKeep-$version-macos-arm64.zip"
+archive="LudoKeep-$version-macos-arm64.dmg"
 [[ $(lipo -archs "$app/Contents/MacOS/LudoKeep") == arm64 ]]
 identity=$(security find-identity -v -p codesigning "$1" | awk '/Developer ID Application: .*\(624KJV575U\)/ {print $2}')
 [[ $identity =~ ^[0-9A-Fa-f]{40}$ ]]
@@ -25,7 +25,21 @@ xcrun stapler staple "$app"
 xcrun stapler validate "$app"
 codesign --verify --deep --strict "$app"
 spctl --assess --type execute --verbose=2 "$app"
-ditto -c -k --keepParent "$app" "$out/$archive"
+stage="$CARGO_TARGET_DIR/dmg-stage"
+mkdir "$stage"
+ditto "$app" "$stage/LudoKeep.app"
+ln -s /Applications "$stage/Applications"
+dmg="$out/$archive"
+hdiutil create -volname LudoKeep -srcfolder "$stage" -format UDZO -fs HFS+ "$dmg"
+codesign --force --timestamp --sign "$identity" "$dmg"
+xcrun notarytool submit "$dmg" --keychain-profile ludokeep-ci \
+    --keychain "$1" --wait --output-format json > "$CARGO_TARGET_DIR/notary-dmg.json"
+cat "$CARGO_TARGET_DIR/notary-dmg.json"
+[[ $(plutil -extract status raw "$CARGO_TARGET_DIR/notary-dmg.json") == Accepted ]]
+xcrun stapler staple "$dmg"
+xcrun stapler validate "$dmg"
+codesign --verify --strict "$dmg"
+spctl --assess --type open --context context:primary-signature --verbose=2 "$dmg"
 "$bin/generate_appcast" --ed-key-file "$2" --maximum-deltas 0 \
     --download-url-prefix "https://github.com/LudoKeep/LudoKeep/releases/download/v$version/" \
     --full-release-notes-url "https://github.com/LudoKeep/LudoKeep/releases/tag/v$version" "$out"

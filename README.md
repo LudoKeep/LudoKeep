@@ -30,7 +30,7 @@ Use Google Drive, Dropbox, OneDrive, Nextcloud, S3, a NAS or another [writable r
 
 ## Get started
 
-1. **Apple silicon Macs running macOS 12 or later** can use the [signed release](https://github.com/LudoKeep/LudoKeep/releases/latest). Unzip it and move LudoKeep to Applications. For Windows, Linux or a local Mac build, see [Build from source](GUIDE.md#build).
+1. **Apple silicon Macs running macOS 12 or later** can use the [signed release](https://github.com/LudoKeep/LudoKeep/releases/latest). Open the DMG and drag LudoKeep to Applications. For Windows, Linux or a local Mac build, see [Build from source](GUIDE.md#build).
 2. Configure [rclone](https://rclone.org/) with your storage provider, then create a **crypt** remote that wraps a folder on it. Select that encrypted remote in LudoKeep. If rclone isn’t detected, select its executable under **rclone settings**.
 3. Choose **Add game**, review the files and import. New imports queue a backup, including hidden files. Add a compatible build under **Engines** if needed.
 

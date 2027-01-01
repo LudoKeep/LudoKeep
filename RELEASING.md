@@ -4,9 +4,9 @@ Use **Actions → Signed macOS release → Run workflow** on main. Enter the Car
 
 1. Bump the package version in Cargo.toml and refresh Cargo.lock. Use a higher numeric three-part version. Add release notes in `release/notes/vX.Y.Z.md`.
 2. Review and merge the changes. Check Desktop CI. Run the release workflow on that commit. Keep main stable until it finishes.
-3. Download the ZIP, appcast.xml and SHA256SUMS. Check the hashes, the stapled ticket and Gatekeeper. Test a real upgrade from the previous release on a disposable Mac profile. Check deferred restarts during transfers and games.
+3. Download the DMG, appcast.xml and SHA256SUMS. Check the hashes, the stapled ticket and Gatekeeper. Test a real upgrade from the previous release on a disposable Mac profile. Check deferred restarts during transfers and games.
 
-The release job uses a GitHub-hosted Apple silicon runner. It runs the isolated vault suite, bundles Sparkle, signs nested code and the app with Developer ID and hardened runtime, submits the app for notarization and staples the accepted ticket. It signs the final ZIP and feed and checks the enclosure against the pinned public key. A draft becomes public only after all assets upload. If publication is interrupted, inspect any draft and tag before retrying.
+The release job uses a GitHub-hosted Apple silicon runner. It runs the isolated vault suite, bundles Sparkle, signs nested code and the app with Developer ID and hardened runtime, submits the app for notarization and staples the accepted ticket. It signs, notarizes and staples the disk image. Sparkle signs the final DMG and feed and checks the enclosure against the pinned public key. A draft becomes public only after all assets upload. If publication is interrupted, inspect any draft and tag before retrying.
 
 ## Credentials
 

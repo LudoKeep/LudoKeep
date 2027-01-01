@@ -61,5 +61,5 @@ jobs:
           test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" -q .sha)" = "$GITHUB_SHA"
           gh release create "v$VERSION" --draft --target "$GITHUB_SHA" --title "LudoKeep $VERSION" \
             --notes-file "release/notes/v$VERSION.md" \
-            "$dir/LudoKeep-$VERSION-macos-arm64.zip" "$dir/appcast.xml" "$dir/SHA256SUMS"
+            "$dir/LudoKeep-$VERSION-macos-arm64.dmg" "$dir/appcast.xml" "$dir/SHA256SUMS"
           gh release edit "v$VERSION" --draft=false --latest

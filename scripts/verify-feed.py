@@ -12,7 +12,7 @@ ns = "{http://www.andymatuschak.org/xml-namespaces/sparkle}"
 if channel.findtext(ns + "bundleIdentifier") != "org.ludokeep.desktop":
     raise SystemExit("Wrong application")
 item, = channel.findall("item")
-archive = root / f"LudoKeep-{version}-macos-arm64.zip"
+archive = root / f"LudoKeep-{version}-macos-arm64.dmg"
 url = f"https://github.com/LudoKeep/LudoKeep/releases/download/v{version}/{archive.name}"
 enclosure = item.find("enclosure")
 if (item.findtext(ns + "version") != version or enclosure.get("url") != url
