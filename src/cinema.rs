@@ -384,14 +384,33 @@ impl App {
             ui.label("Existing backups and schedules stay with their original vault. New imports use the new library.");
             self.vault_options(ui);
         });
+        self.rclone_settings(ui);
+    }
+
+    fn rclone_settings(&mut self, ui: &mut Ui) {
         let prev = self.db.bin.clone();
         ui.collapsing("rclone settings", |ui| {
-            field(
-                ui,
-                "Executable · defaults to rclone on PATH",
-                &mut self.db.bin,
-                &[],
-            )
+            ui.add_enabled_ui(self.pending.is_none() && !self.importing(), |ui| {
+                if self.db.bin.as_os_str().is_empty() {
+                    if Library::bundled_rclone().is_some() {
+                        ui.label("Using the rclone included with LudoKeep.");
+                    } else {
+                        ui.label("This build uses your system installation of rclone.");
+                    }
+                    if ui.button("Choose a custom executable…").clicked()
+                        && let Some(path) = rfd::FileDialog::new().pick_file()
+                    {
+                        self.db.bin = path;
+                    }
+                } else {
+                    field(
+                        ui,
+                        "Custom executable · clear to use the default",
+                        &mut self.db.bin,
+                        &[],
+                    );
+                }
+            });
         });
         if prev != self.db.bin {
             self.save();
@@ -780,9 +799,7 @@ impl App {
                     ScrollArea::vertical().max_height((r.height()-390.).max(95.)).show(ui,|ui|{
                         self.setup_button(ui);
                         self.vault_options(ui);
-                        let prev=self.db.bin.clone();
-                        ui.collapsing("rclone settings",|ui|field(ui,"Executable",&mut self.db.bin,&[]));
-                        if prev!=self.db.bin && self.pending.is_none(){self.scan();}
+                        self.rclone_settings(ui);
                     });
                     if self.pending.is_some(){ui.horizontal(|ui|{ui.spinner();ui.label(&self.busy);});}
                     if !self.notice.is_empty(){ui.colored_label(Color32::LIGHT_RED,&self.notice);}

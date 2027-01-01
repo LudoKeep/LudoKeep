@@ -25,6 +25,7 @@ jobs:
         run: |
           mkdir -p target/release/licenses
           ./scripts/package-rclone.sh target/release target/release/licenses
+          target/release/ludokeep --verify-bundled-rclone
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: ludokeep-${{ matrix.os }}

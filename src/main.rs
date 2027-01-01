@@ -190,26 +190,25 @@ impl Library {
         f.persist(path)?;
         Ok(())
     }
+    fn bundled_rclone() -> Option<PathBuf> {
+        let exe = std::env::current_exe().ok()?;
+        let path = exe.with_file_name(format!("rclone{}", std::env::consts::EXE_SUFFIX));
+        path.is_file().then_some(path)
+    }
     fn vault(&self) -> Vault {
-        let mut bin = self.bin.clone();
-        if bin.as_os_str().is_empty() {
-            bin = "rclone".into();
+        let bin = if !self.bin.as_os_str().is_empty() {
+            self.bin.clone()
+        } else if let Some(path) = Self::bundled_rclone() {
+            path
+        } else {
             #[cfg(target_os = "macos")]
-            if let Some(home) = dirs::home_dir() {
-                let shim = home.join(".local/share/mise/shims/rclone");
-                if shim.is_file() {
-                    bin = shim
-                }
-            }
-        }
-        if self.bin.as_os_str().is_empty()
-            && let Ok(exe) = std::env::current_exe()
-        {
-            let bundled = exe.with_file_name(format!("rclone{}", std::env::consts::EXE_SUFFIX));
-            if bundled.is_file() {
-                bin = bundled;
-            }
-        }
+            let shim = dirs::home_dir()
+                .map(|h| h.join(".local/share/mise/shims/rclone"))
+                .filter(|p| p.is_file());
+            #[cfg(not(target_os = "macos"))]
+            let shim: Option<PathBuf> = None;
+            shim.unwrap_or_else(|| "rclone".into())
+        };
         Vault {
             bin,
             name: self.remote.clone(),
@@ -918,6 +917,26 @@ impl eframe::App for App {
     }
 }
 fn main() -> anyhow::Result<()> {
+    if std::env::args_os().any(|a| a == "--verify-bundled-rclone") {
+        let vault = Library::default().vault();
+        ensure!(
+            Some(&vault.bin) == Library::bundled_rclone().as_ref(),
+            "Missing packaged rclone"
+        );
+        let output = vault.cmd().arg("version").output()?;
+        ensure!(
+            output.status.success() && output.stdout.starts_with(b"rclone v"),
+            "Bundled rclone failed"
+        );
+        println!(
+            "Bundled {}",
+            String::from_utf8_lossy(&output.stdout)
+                .lines()
+                .next()
+                .unwrap_or_default()
+        );
+        return Ok(());
+    }
     #[cfg(all(target_os = "macos", feature = "sparkle"))]
     if std::env::args_os().any(|a| a == "--verify-update-menu") {
         return sparkle::verify_menu();

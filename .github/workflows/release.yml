@@ -47,6 +47,8 @@ jobs:
           . release/sparkle.env
           mise install "github:sparkle-project/Sparkle@$SPARKLE_VERSION"
           mise exec -- ./package-mac.sh --sparkle
+      - name: Verify bundled rclone discovery
+        run: '"$CARGO_TARGET_DIR/distribution/LudoKeep.app/Contents/MacOS/LudoKeep" --verify-bundled-rclone'
       - name: Verify native Sparkle startup and menu action
         timeout-minutes: 2
         run: mise exec -- "$CARGO_TARGET_DIR/distribution/LudoKeep.app/Contents/MacOS/LudoKeep" --verify-update-menu
@@ -93,10 +95,13 @@ jobs:
       - if: runner.os == 'Linux'
         run: |
           cp target/release/ludokeep LudoKeep/
+          LudoKeep/ludokeep --verify-bundled-rclone
           tar czf assets/LudoKeep-linux-x64.tar.gz LudoKeep
       - if: runner.os == 'Windows'
         run: |
           Copy-Item target/release/ludokeep.exe LudoKeep/
+          & ./LudoKeep/ludokeep.exe --verify-bundled-rclone
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Compress-Archive -Path LudoKeep -DestinationPath assets/LudoKeep-windows-x64.zip
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
