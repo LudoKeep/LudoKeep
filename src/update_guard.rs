@@ -14,6 +14,7 @@ impl App {
 
     pub(crate) fn update_busy(&self) -> bool {
         self.transfer_busy()
+            || self.setup.is_some()
             || !self.db.imports.is_empty()
             || !self.db.restores.is_empty()
             || self.transfer_review_pending()

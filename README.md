@@ -39,7 +39,7 @@ Use Google Drive, Dropbox, OneDrive, Nextcloud, S3, a NAS or another [writable r
 [Build from source](GUIDE.md#build) · [Verify a download](RELEASING.md)
 
 
-1. Configure [rclone](https://rclone.org/) with your storage provider, then create a **crypt** remote that wraps a folder on it. Select that encrypted remote in LudoKeep. If rclone isn’t detected, select its executable under **rclone settings**.
+1. Choose **[Connect new storage](GUIDE.md#connect-storage)**, select your provider and save the encrypted recovery kit. Already using rclone? Select your existing **crypt** remote. Builds through 0.1.1 require manual rclone setup.
 2. Choose **Add game**, review the files and import. New imports queue a backup, including hidden files. Add a compatible build under **Engines** if needed.
 
 You supply the games and launchers. LudoKeep doesn’t recompile games or remove store requirements. The screenshot uses sample play history and install states.

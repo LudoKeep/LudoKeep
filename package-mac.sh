@@ -17,6 +17,8 @@ app="$target/LudoKeep.app"
 c="$app/Contents"
 mkdir -p "$c/MacOS" "$c/Resources"
 cp "$target_root/release/ludokeep" "$c/MacOS/LudoKeep"
+./scripts/package-rclone.sh "$c/MacOS" "$c/Resources"
+codesign --force --sign - --timestamp=none "$c/MacOS/rclone"
 cp catalog/Ludusavi-LICENSE fonts/*LICENSE "$c/Resources/"
 cat > "$c/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>

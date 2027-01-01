@@ -377,8 +377,9 @@ impl App {
             );
         }
         if !self.remotes.iter().any(|r| r.allowed()) && self.pending.is_none() {
-            ui.label("No compatible remotes. Configure a crypt remote in rclone, then rescan.");
+            ui.label("Connect storage to start an encrypted library.");
         }
+        self.setup_button(ui);
         ui.collapsing("Change library",|ui|{
             ui.label("Existing backups and schedules stay with their original vault. New imports use the new library.");
             self.vault_options(ui);
@@ -724,9 +725,7 @@ impl App {
             );
         }
         if !found && self.pending.is_none() {
-            ui.label(
-                "No other encrypted vaults found. Set up a crypt remote in rclone, then rescan.",
-            );
+            ui.label("No other encrypted libraries found.");
         }
         ui.horizontal(|ui| {
             let choice = self.transfers.choice.clone();
@@ -739,14 +738,7 @@ impl App {
                 )
                 .clicked()
             {
-                let source = self.path.clone();
-                self.start("Checking encrypted library", move |mut v| {
-                    v.name = choice;
-                    sync_stage::verify_profile(&source, &v)?;
-                    let b = v.list()?;
-                    let items = collection::list(&v)?;
-                    Ok(Task::Connected(v.name, b, items))
-                });
+                self.connect_library(choice);
             }
             if ui
                 .add_enabled(self.pending.is_none(), Button::new("Rescan"))
@@ -754,6 +746,16 @@ impl App {
             {
                 self.scan();
             }
+        });
+    }
+    pub(crate) fn connect_library(&mut self, choice: String) {
+        let source = self.path.clone();
+        self.start("Checking encrypted library", move |mut v| {
+            v.name = choice;
+            sync_stage::verify_profile(&source, &v)?;
+            let b = v.list()?;
+            let items = collection::list(&v)?;
+            Ok(Task::Connected(v.name, b, items))
         });
     }
     pub fn setup_library(&mut self, ctx: &Context) {
@@ -776,6 +778,7 @@ impl App {
                     ui.label("Choose storage once. Every game and engine you import will be backed up here in the background.");
                     ui.add_space(10.);
                     ScrollArea::vertical().max_height((r.height()-390.).max(95.)).show(ui,|ui|{
+                        self.setup_button(ui);
                         self.vault_options(ui);
                         let prev=self.db.bin.clone();
                         ui.collapsing("rclone settings",|ui|field(ui,"Executable",&mut self.db.bin,&[]));

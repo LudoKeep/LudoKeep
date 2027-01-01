@@ -1,6 +1,6 @@
 # LudoKeep user guide
 
-A native Rust desktop launcher for a personal game collection. Bring your own game data, engines and rclone configuration. The source package includes the interface and its artwork. No game content, engine binaries, server addresses or cloud credentials are distributed with it.
+A native Rust desktop launcher for a personal game collection. Bring your own game data, engines and storage. The source package includes the interface and its artwork. No game content, engine binaries, server addresses or cloud credentials are distributed with it.
 
 ## Build
 
@@ -17,6 +17,19 @@ On macOS, `mise exec -- ./package-mac.sh` produces a locally signed app under th
 
 For a local update, remember whether the app was running and use `mise exec -- ./scripts/quit-for-update.sh` before the swap. The running app checks its workers and queue on the UI thread. A busy response or timeout defers the update. Never force a quit. Recheck for games, transfers and a relaunched app immediately before a reversible swap. Reopen only if previously running.
 
+## Connect storage
+
+On first launch or under **Storage → Connection**, choose **Connect new storage**. Packaged builds after 0.1.1 include rclone. If you build from source, keep rclone on PATH or choose the executable in **rclone settings**.
+
+![Storage picker with search and shortcuts for Google Drive, Dropbox, OneDrive and S3](docs/storage-setup.jpg)
+
+1. Pick a provider. Search for Nextcloud under WebDAV or Cloudflare R2 under S3. Available options come from your rclone version. Some providers require extra setup, including [Google Drive](GOOGLE-DRIVE.md). Advanced setup lets you supply your own OAuth credentials.
+2. Sign in through your browser or answer the provider’s prompts. Pick a new or empty folder. For S3, include the bucket name. For local storage, pick a mounted folder that stays available.
+3. **Test encrypted storage** uploads, reads and removes a small encrypted file. A failed or interrupted check may leave a test file. No games are uploaded during setup.
+4. Choose a unique passphrase of at least 14 characters and save the recovery kit to a new file. Keep it offline and store the passphrase separately. **Save kit and connect** adds a storage remote and a crypt remote to your local rclone configuration and selects the encrypted library. Protect the local config because it contains usable credentials. Keep external key files separately.
+
+For an existing library, select its encrypted remote or [recover your config](RECOVERY.md). Creating a new library generates different keys. For password-locked or linked rclone configs, configure the remote in rclone and rescan.
+
 ## Your library
 
 Use the sidebar button or **Command-S** on macOS (**Ctrl-S** elsewhere) to toggle the Home sidebar. Home remembers separate choices for wide and compact windows. Narrow windows default to icons with tooltips. **Favorites** and **Collections** narrow the library. Expand Collections to pick a group or manage memberships. In compact mode the folder opens the collections browser. **Home** clears the search and filters.
@@ -31,7 +44,7 @@ Standalone apps appear once in **Files & backups** as **Mac application**. When 
 
 On another Mac, join the same library, select **Install** and review the application trust prompt. Compatible bundles restore without a separate engine. macOS security checks and store requirements can still apply. Update other LudoKeep clients before syncing standalone apps, since earlier versions only recognize game-data folders as primary catalog entries.
 
-Choose a configured encrypted rclone remote on first launch. LudoKeep remembers it for later sessions. With an existing library, use **Storage → Connection → Change library** only when switching storage. A new connection can populate cloud-only entries for titles with one unambiguous data version. Recovery points remain the way to bring back complete settings and save profiles.
+Choose an existing encrypted remote or create a library on first launch. LudoKeep remembers it for later sessions. With an existing library, use **Storage → Connection → Change library** only when switching storage. A new connection can populate cloud-only entries for titles with one unambiguous data version. Recovery points remain the way to bring back complete settings and save profiles.
 
 **Overview** shows the description, genres, tags, developer, publisher, release date and play history. Click a cached screenshot to enlarge it. Use **Manage → Edit game** for your own details and **Manage → Look up on Steam** or **Refresh details** to retry a match. A manual lookup fills gaps and keeps your edits.
 
@@ -107,7 +120,7 @@ Under **Environment variables** enter one assignment per line. `GLUE5_GAME_DIR={
 
 ## Storage and recovery
 
-Configure an rclone crypt remote separately. The library reads the encrypted index automatically. Connection controls are under **Storage → Connection**. You can specify an rclone executable under rclone settings. The application runs rclone noninteractively. Locked configurations must be accessible to that process.
+The wizard creates the rclone crypt remote for you. The library reads the encrypted index automatically. Connection controls are under **Storage → Connection**. You can specify an rclone executable under rclone settings. The application runs rclone noninteractively. Locked configurations must be accessible to that process.
 
 Attach a prepared game archive in **Edit** or a separate engine archive under **Manage → Engine backup**. Check the filename before choosing **Back up**. Supported extensions include zip, dmg, 7z, tar, gz, zst and iso. LudoKeep sends only the selected file. Archive backup does not package folders or settings. Automatic saves use the same encrypted destination and a separate version history. Each upload is read back in full to verify SHA-256, so allow for download bandwidth. Restores write to a temporary file in the chosen directory, check the digest and refuse overwrites. They do not run downloaded code.
 

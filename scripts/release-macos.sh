@@ -11,7 +11,7 @@ archive="LudoKeep-macos-arm64.dmg"
 [[ $(lipo -archs "$app/Contents/MacOS/LudoKeep") == arm64 ]]
 identity=$(security find-identity -v -p codesigning "$1" | awk '/Developer ID Application: .*\(624KJV575U\)/ {print $2}')
 [[ $identity =~ ^[0-9A-Fa-f]{40}$ ]]
-for item in "$framework"/Versions/B/XPCServices/*.xpc "$framework/Versions/B/Autoupdate" \
+for item in "$app/Contents/MacOS/rclone" "$framework"/Versions/B/XPCServices/*.xpc "$framework/Versions/B/Autoupdate" \
     "$framework/Versions/B/Updater.app" "$framework" "$app"; do
     codesign --force --options runtime --timestamp --sign "$identity" "$item"
 done

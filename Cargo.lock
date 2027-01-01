@@ -2174,6 +2174,7 @@ version = "0.1.1"
 dependencies = [
  "age",
  "anyhow",
+ "base64 0.22.1",
  "cc",
  "chrono",
  "dirs",
@@ -2199,6 +2200,7 @@ dependencies = [
  "trash",
  "ureq",
  "url",
+ "webbrowser",
  "zip",
 ]
 

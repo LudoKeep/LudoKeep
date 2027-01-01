@@ -2,6 +2,8 @@
 
 A recovery point is an encrypted, portable snapshot of the library. Keep a verified replica and an offline way to reopen the encrypted remotes. Check your own restore before relying on it for the only copy of a game.
 
+The **Connect new storage** wizard creates a kit for just the new connection and its encryption keys. Use **Recover config** below to decrypt it. The manual export below includes every connection in the selected file.
+
 ## Prepare the offline kit
 
 1. In **Storage → Recovery points → Offline rclone key kit**, choose **Create kit**. Enter a unique passphrase of at least 14 characters twice.

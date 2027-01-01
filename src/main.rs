@@ -26,15 +26,16 @@ mod recovery_ui;
 mod restore;
 mod rules;
 mod saves;
+mod setup;
 mod shared;
+#[cfg(all(target_os = "macos", feature = "sparkle"))]
+mod sparkle;
 mod stores;
 mod sync_stage;
 mod sync_ui;
 mod toast;
 mod traffic;
 mod update_guard;
-#[cfg(all(target_os = "macos", feature = "sparkle"))]
-mod sparkle;
 mod vault;
 use anyhow::{Context as _, Result, ensure};
 use eframe::egui::*;
@@ -201,6 +202,14 @@ impl Library {
                 }
             }
         }
+        if self.bin.as_os_str().is_empty()
+            && let Ok(exe) = std::env::current_exe()
+        {
+            let bundled = exe.with_file_name(format!("rclone{}", std::env::consts::EXE_SUFFIX));
+            if bundled.is_file() {
+                bin = bundled;
+            }
+        }
         Vault {
             bin,
             name: self.remote.clone(),
@@ -282,6 +291,7 @@ struct App {
     snapshots: Vec<collection::Snapshot>,
     backups: Vec<Backup>,
     remotes: Vec<vault::Remote>,
+    setup: Option<setup::Wizard>,
     scanned: bool,
     listed: bool,
     pending: Option<mpsc::Receiver<Result<Task>>>,
@@ -633,6 +643,7 @@ impl App {
             snapshots: vec![],
             backups: vec![],
             remotes: vec![],
+            setup: None,
             scanned: false,
             listed: false,
             pending: None,
@@ -854,12 +865,16 @@ impl eframe::App for App {
         }
         ctx.request_repaint_after(Duration::from_secs(1));
         if ctx.input(|i| i.viewport().close_requested()) {
-            if !self.transfer_busy() {
+            if self.setup.is_some() {
+                ctx.send_viewport_cmd(ViewportCommand::CancelClose);
+                self.notice = "Finish or cancel storage setup before quitting.".into();
+            } else if !self.transfer_busy() {
                 return;
+            } else {
+                ctx.send_viewport_cmd(ViewportCommand::CancelClose);
+                self.notice =
+                    "Close the game and let transfers finish before quitting LudoKeep.".into();
             }
-            ctx.send_viewport_cmd(ViewportCommand::CancelClose);
-            self.notice =
-                "Close the game and let transfers finish before quitting LudoKeep.".into();
         }
         self.poll(ctx);
         self.poll_restore(ctx);
@@ -867,6 +882,7 @@ impl eframe::App for App {
         self.organize(ctx);
         if self.db.remote.is_empty() {
             self.setup_library(ctx);
+            self.setup_dialog(ctx);
             return;
         }
         self.sync_library(ctx);
@@ -898,6 +914,7 @@ impl eframe::App for App {
         self.library_dialogs(ctx);
         self.file_review(ctx);
         self.show_toast(ctx);
+        self.setup_dialog(ctx);
     }
 }
 fn main() -> anyhow::Result<()> {

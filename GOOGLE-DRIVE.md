@@ -1,6 +1,6 @@
 # A private Google Drive library
 
-These steps use a personal Google account and a new, empty library. Install rclone or use an existing installation. Do not share the client secret, tokens, crypt passwords or rclone configuration.
+These steps use a personal Google account and a new, empty library. Use the built-in wizard or configure rclone manually. Do not share the client secret, tokens, crypt passwords or rclone configuration.
 
 ## Google setup
 
@@ -10,7 +10,11 @@ These steps use a personal Google account and a new, empty library. Install rclo
 4. Under Clients, create a **Desktop app** client. Store its ID and secret securely.
 5. Under Audience, choose **Publish app** and confirm the status is **In production** before signing into rclone. This changes the OAuth status. Your files stay private. Personal use generally requires no public verification. If publishing is disabled, check the Branding requirements in the [rclone Drive guide](https://rclone.org/drive/#making-your-own-client-id). Google applies the [seven-day expiry](https://developers.google.com/identity/protocols/oauth2#expiration) to external Testing grants for Drive.
 
-## rclone
+## Connect in LudoKeep
+
+Choose **Connect new storage → Google Drive**. Enter the desktop client ID and secret. Keep `drive.file` selected, skip the service account file and advanced settings, then sign in. For a personal My Drive, decline Shared Drive. Choose a new folder, run the storage test and save your recovery kit. Keep the original client credentials.
+
+## Manual rclone setup
 
 Run `rclone config` in Terminal. Create two new remotes without changing any existing ones.
 
