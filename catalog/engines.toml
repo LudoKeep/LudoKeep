@@ -1,0 +1,259 @@
+schema = 1
+
+[[engine]]
+id = "sa-modern"
+markers = ["models/gta3.img", "data/gta.dat"]
+name = "sa_modern"
+game = "Grand Theft Auto: San Andreas"
+[engine.saves]
+format = "gtasa-pc"
+version = 1
+slots = true
+include = ["GTASAsf*.b"]
+exclude = ["*.tmp", "*.log"]
+[engine.saves.paths]
+macos = "{app_support}/gtasa-pc"
+linux = "{xdg_data}/gtasa-pc"
+windows = "{documents}/GTA San Andreas User Files"
+
+[[engine]]
+id = "revc"
+name = "reVC"
+game = "Grand Theft Auto: Vice City"
+executables = ["reVC"]
+markers = ["models/gta3.img", "data/gta_vc.dat"]
+[engine.saves]
+format = "gtavc-pc"
+version = 1
+include = ["GTAVCsf*.b"]
+[engine.saves.paths]
+macos = "{app_support}/reVC"
+
+[[engine]]
+id = "gta-sa-original"
+name = "San Andreas · original PC"
+game = "Grand Theft Auto: San Andreas"
+[engine.saves]
+format = "gtasa-pc"
+version = 1
+slots = true
+include = ["GTASAsf*.b"]
+exclude = ["*.tmp", "*.log"]
+
+[[engine]]
+id = "resamp"
+markers = ["models/gta3.img", "data/gta.dat"]
+name = "ReSAMP"
+game = "Grand Theft Auto: San Andreas"
+[engine.saves]
+server_managed = true
+
+[[engine]]
+id = "openmw"
+executables = ["openmw", "openmw.exe"]
+markers = ["Data Files/Morrowind.esm"]
+name = "OpenMW"
+game = "The Elder Scrolls III: Morrowind"
+[engine.saves]
+format = "openmw"
+version = 1
+include = ["**/*.omwsave"]
+[engine.saves.paths]
+macos = "{app_support}/openmw/saves"
+linux = "{xdg_data}/openmw/saves"
+windows = "{documents}/My Games/OpenMW/saves"
+
+[[engine]]
+id = "morrowind"
+name = "Morrowind · original"
+game = "The Elder Scrolls III: Morrowind"
+[engine.saves]
+format = "tes3"
+version = 1
+include = ["*.ess"]
+[engine.saves.paths]
+windows = "{data}/Saves"
+
+[[engine]]
+id = "openloco"
+executables = ["openloco", "openloco.exe"]
+name = "OpenLoco"
+game = "Chris Sawyer's Locomotion"
+markers = ["Data/g1.dat", "Data/20s1.dat"]
+[engine.saves]
+format = "openloco"
+version = 1
+include = ["**/*.sv5"]
+[engine.saves.paths]
+macos = "{app_support}/OpenLoco/save"
+windows = "{documents}/OpenLoco/save"
+linux = "{xdg_data}/OpenLoco/save"
+
+[[engine]]
+id = "openrct2"
+executables = ["openrct2", "openrct2.exe"]
+name = "OpenRCT2"
+game = "RollerCoaster Tycoon 2"
+markers = ["Data/g1.dat", "rct2.exe"]
+[engine.saves]
+format = "openrct2"
+version = 1
+include = ["**/*.park", "**/*.sv6"]
+[engine.saves.paths]
+macos = "{app_support}/OpenRCT2/save"
+windows = "{documents}/OpenRCT2/save"
+linux = "{xdg_config}/OpenRCT2/save"
+
+[[release]]
+engine = "openloco"
+version = "26.12.0"
+os = "linux"
+arch = "x86_64"
+entry = "OpenLoco-v26.12-linux-x64.AppImage"
+url = "https://github.com/OpenLoco/OpenLoco/releases/download/v26.12/OpenLoco-v26.12-linux-x64.AppImage"
+source = "https://github.com/OpenLoco/OpenLoco/releases/tag/v26.12"
+size = 21613048
+sha256 = "8320f391625c8b1605dcafeda6f354c3ee9db3efbcc54f70192e6df7aab95afe"
+
+[[release]]
+engine = "openloco"
+version = "26.12.0"
+os = "macos"
+arch = "aarch64"
+entry = "OpenLoco.app/Contents/MacOS/OpenLoco"
+url = "https://github.com/OpenLoco/OpenLoco/releases/download/v26.12/OpenLoco-v26.12-macos-arm64.zip"
+source = "https://github.com/OpenLoco/OpenLoco/releases/tag/v26.12"
+size = 21726353
+sha256 = "6fad2ab01b91200f297acae07f7a28419fb1389c11e61ed341bea8c85a4e5340"
+
+[[release]]
+engine = "openloco"
+version = "26.12.0"
+os = "windows"
+arch = "x86_64"
+entry = "OpenLoco.exe"
+url = "https://github.com/OpenLoco/OpenLoco/releases/download/v26.12/OpenLoco-v26.12-windows-portable-x64.zip"
+source = "https://github.com/OpenLoco/OpenLoco/releases/tag/v26.12"
+size = 20180728
+sha256 = "4ff0c83d1666b0daf8c4d5afa630debb50d0e14fc4556c53a248ded515e21f12"
+
+[[release]]
+engine = "openloco"
+version = "26.11.0"
+os = "linux"
+arch = "x86_64"
+entry = "OpenLoco-v26.11-linux-x64.AppImage"
+url = "https://github.com/OpenLoco/OpenLoco/releases/download/v26.11/OpenLoco-v26.11-linux-x64.AppImage"
+source = "https://github.com/OpenLoco/OpenLoco/releases/tag/v26.11"
+size = 21608952
+sha256 = "69c3ae685fe473a67040cd85f59dbb3e40fcc36a7c51a2e398669644c178a111"
+
+[[release]]
+engine = "openloco"
+version = "26.11.0"
+os = "macos"
+arch = "aarch64"
+entry = "OpenLoco.app/Contents/MacOS/OpenLoco"
+url = "https://github.com/OpenLoco/OpenLoco/releases/download/v26.11/OpenLoco-v26.11-macos-arm64.zip"
+source = "https://github.com/OpenLoco/OpenLoco/releases/tag/v26.11"
+size = 21726125
+sha256 = "6fca8e0b076b27ee72012f7acfc8fc1653fea7fad73f2c762c15a115effecf23"
+
+[[release]]
+engine = "openloco"
+version = "26.11.0"
+os = "windows"
+arch = "x86_64"
+entry = "OpenLoco.exe"
+url = "https://github.com/OpenLoco/OpenLoco/releases/download/v26.11/OpenLoco-v26.11-windows-portable-x64.zip"
+source = "https://github.com/OpenLoco/OpenLoco/releases/tag/v26.11"
+size = 20179512
+sha256 = "5ea0ee481c91b3f27337eb451afee1105ab819695eca012aa677612091ae85f7"
+
+[[release]]
+engine = "openrct2"
+version = "0.5.8"
+os = "linux"
+arch = "x86_64"
+entry = "OpenRCT2-v0.5.8-linux-x86_64.AppImage"
+url = "https://github.com/OpenRCT2/OpenRCT2/releases/download/v0.5.8/OpenRCT2-v0.5.8-linux-x86_64.AppImage"
+source = "https://github.com/OpenRCT2/OpenRCT2/releases/tag/v0.5.8"
+size = 113478136
+sha256 = "a9ce1c440fd80e13465148dab659fea23153542afade29780b7394c19381e2ef"
+
+[[release]]
+engine = "openrct2"
+version = "0.5.8"
+os = "macos"
+arch = "aarch64"
+entry = "OpenRCT2.app/Contents/MacOS/OpenRCT2"
+url = "https://github.com/OpenRCT2/OpenRCT2/releases/download/v0.5.8/OpenRCT2-v0.5.8-macos-universal.zip"
+source = "https://github.com/OpenRCT2/OpenRCT2/releases/tag/v0.5.8"
+size = 116188700
+sha256 = "c453d708c6c6c5306a0e5ad48bb87846de36c37643037cd0a4c41e96273d6401"
+
+[[release]]
+engine = "openrct2"
+version = "0.5.8"
+os = "macos"
+arch = "x86_64"
+entry = "OpenRCT2.app/Contents/MacOS/OpenRCT2"
+url = "https://github.com/OpenRCT2/OpenRCT2/releases/download/v0.5.8/OpenRCT2-v0.5.8-macos-universal.zip"
+source = "https://github.com/OpenRCT2/OpenRCT2/releases/tag/v0.5.8"
+size = 116188700
+sha256 = "c453d708c6c6c5306a0e5ad48bb87846de36c37643037cd0a4c41e96273d6401"
+
+[[release]]
+engine = "openrct2"
+version = "0.5.8"
+os = "windows"
+arch = "x86_64"
+entry = "openrct2.exe"
+url = "https://github.com/OpenRCT2/OpenRCT2/releases/download/v0.5.8/OpenRCT2-v0.5.8-windows-portable-x64.zip"
+source = "https://github.com/OpenRCT2/OpenRCT2/releases/tag/v0.5.8"
+size = 82365389
+sha256 = "d8d70c506384a91b33e30625829118bd0ca76e4712f412c1a016ede0ce668ce9"
+
+[[release]]
+engine = "openrct2"
+version = "0.5.7"
+os = "linux"
+arch = "x86_64"
+entry = "OpenRCT2-v0.5.7-linux-x86_64.AppImage"
+url = "https://github.com/OpenRCT2/OpenRCT2/releases/download/v0.5.7/OpenRCT2-v0.5.7-linux-x86_64.AppImage"
+source = "https://github.com/OpenRCT2/OpenRCT2/releases/tag/v0.5.7"
+size = 103332344
+sha256 = "d02ecb52d946d1e5f00db53a164fadbd41bbb8636f6f5cdddb44d954a3bcdb64"
+
+[[release]]
+engine = "openrct2"
+version = "0.5.7"
+os = "macos"
+arch = "aarch64"
+entry = "OpenRCT2.app/Contents/MacOS/OpenRCT2"
+url = "https://github.com/OpenRCT2/OpenRCT2/releases/download/v0.5.7/OpenRCT2-v0.5.7-macos-universal.zip"
+source = "https://github.com/OpenRCT2/OpenRCT2/releases/tag/v0.5.7"
+size = 115868444
+sha256 = "fd71e17c8ee5e8bd5887e2b1e269d7bdd0c7cee056997cdc6b55813ed395fed3"
+
+[[release]]
+engine = "openrct2"
+version = "0.5.7"
+os = "macos"
+arch = "x86_64"
+entry = "OpenRCT2.app/Contents/MacOS/OpenRCT2"
+url = "https://github.com/OpenRCT2/OpenRCT2/releases/download/v0.5.7/OpenRCT2-v0.5.7-macos-universal.zip"
+source = "https://github.com/OpenRCT2/OpenRCT2/releases/tag/v0.5.7"
+size = 115868444
+sha256 = "fd71e17c8ee5e8bd5887e2b1e269d7bdd0c7cee056997cdc6b55813ed395fed3"
+
+[[release]]
+engine = "openrct2"
+version = "0.5.7"
+os = "windows"
+arch = "x86_64"
+entry = "openrct2.exe"
+url = "https://github.com/OpenRCT2/OpenRCT2/releases/download/v0.5.7/OpenRCT2-v0.5.7-windows-portable-x64.zip"
+source = "https://github.com/OpenRCT2/OpenRCT2/releases/tag/v0.5.7"
+size = 82158608
+sha256 = "c8759848d0035a5de41985c5c6b8adb69aa197731f28a6f7e7441830912b0300"
